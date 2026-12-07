@@ -34,6 +34,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Check out the branch tip, not the triggering SHA: when called from
+          # refresh-extension-stats.yml, github.sha predates the commit that
+          # workflow just pushed, so the fresh download count would be missed.
+          ref: ${{ github.ref }}
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
